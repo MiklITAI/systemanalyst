@@ -22,11 +22,13 @@ let visible = projects;
 let active;
 let noticeTimer;
 
+const screenPath = p => `./screens/${p.screen}?v=3`;
+
 function cover(p, featured) {
   const kind = featured ? 'art' : 'thumb';
-  const concept = p.id === 'badge' ? '<span class="caption">Концепт устройства</span>' : '';
+  const concept = p.cover ? '<span class="caption">Концепт устройства</span>' : '';
   return `<div class="${kind} ${p.id}" aria-hidden="true">
-    <img src="./screens/${p.screen}" loading="lazy" decoding="async" alt="">${concept}
+    <img src="${screenPath(p)}" loading="lazy" decoding="async" alt="">${concept}
   </div>`;
 }
 
@@ -56,6 +58,17 @@ for (const f of filters) {
   el('filters').append(b);
 }
 
+function figure(src, caption, source) {
+  const credit = source ? ` <a href="${source}" target="_blank" rel="noopener noreferrer">Источник: Битрикс24</a>` : '';
+  return `<figure>
+    <button class="expand" type="button" aria-label="Увеличить: ${caption}" title="Увеличить снимок">
+      <img src="${src}" alt="${caption}">
+      <span>${icon('zoom-in')}</span>
+    </button>
+    <figcaption>${caption}${credit}</figcaption>
+  </figure>`;
+}
+
 function show(project) {
   active = project;
   if (!visible.includes(project)) {
@@ -67,20 +80,19 @@ function show(project) {
   el('content').innerHTML = `
     <small>${project.type}</small>
     <h2 id="project-title">${project.name}</h2>
+    <p class="summary">${project.intro}</p>
     <p class="stack">${project.stack}</p>
-    <figure>
-      <button id="expand" type="button" aria-label="Увеличить снимок" title="Увеличить снимок">
-        <img src="./screens/${project.screen}" alt="${project.caption}">
-        <span>${icon('zoom-in')}</span>
-      </button>
-      <figcaption>${project.caption}</figcaption>
-    </figure>
-    <h3>Задача</h3><p>${project.task}</p>
-    <h3>Что я сделал</h3><p>${project.work}</p>
-    <h3>Результат</h3><p>${project.result}</p>
+    <div class="shots${project.cover ? ' pair' : ''}">
+      ${project.cover ? figure('./' + project.cover, project.coverCaption) : ''}
+      ${figure(screenPath(project), project.caption, project.source)}
+    </div>
+    <h3>Мой вклад</h3><p>${project.work}</p>
+    <h3>${project.heading}</h3><p>${project.result}</p>
     ${project.demo ? '<div class="example"><h3>Пример на условных данных</h3><div class="options"></div><p aria-live="polite"></p></div>' : ''}
     <a class="resume" href="https://miklitai.github.io/systemanalyst/#contact" target="_blank" rel="noopener">Обсудить проект ${icon('arrow-up-right')}</a>`;
-  el('expand').onclick = () => openScreen(project);
+  for (const button of dialog.querySelectorAll('.expand')) {
+    button.onclick = () => openScreen(project, button.querySelector('img'));
+  }
   if (project.demo) {
     const options = dialog.querySelector('.options');
     for (const [step, text] of project.demo) {
@@ -112,11 +124,11 @@ function setZoom(enlarged) {
   frame.scrollTo(0, 0);
 }
 
-function openScreen(project) {
+function openScreen(project, image) {
   el('screen-title').textContent = project.name;
-  el('screen-caption').textContent = project.caption;
-  full.src = './screens/' + project.screen;
-  full.alt = project.name;
+  el('screen-caption').textContent = image.alt;
+  full.src = image.src;
+  full.alt = image.alt;
   setZoom(false);
   viewer.showModal();
 }
