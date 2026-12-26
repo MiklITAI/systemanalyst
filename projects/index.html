@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Михаил Лазарев | Портфолио AI-инженера</title>
+  <meta name="description" content="Проекты Михаила Лазарева: ИИ-агенты, голосовые интерфейсы, CRM, аналитика и автоматизация бизнес-процессов.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./profile.jpg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./portfolio.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="author" href="#top"><img src="./profile.jpg" alt="" width="48" height="48">
+      <span>Михаил Лазарев<small>AI Engineer</small></span>
+    </a>
+    <nav aria-label="Навигация">
+      <a class="resume" href="https://miklitai.github.io/systemanalyst/" target="_blank" rel="noopener">Резюме <i data-icon="arrow-up-right"></i></a>
+      <a class="contact" href="https://miklitai.github.io/systemanalyst/#contact" target="_blank" rel="noopener">Связаться <i data-icon="arrow-up-right"></i></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Портфолио</h1>
+      <p>Разрабатываю ИИ-агентов и внутренние сервисы. Связываю CRM, данные и рабочие процессы команд.</p>
+    </section>
+    <div class="toolbar">
+      <div id="filters" role="group" aria-label="Направления"></div>
+      <button id="share" class="plain" type="button"><i data-icon="link-2"></i> Ссылка на портфолио</button>
+    </div>
+    <noscript>Для просмотра интерактивных кейсов нужен JavaScript. <a href="https://miklitai.github.io/systemanalyst/">Открыть резюме Михаила Лазарева</a></noscript>
+    <section id="grid" aria-label="Избранные проекты"></section>
+    <section id="more" aria-labelledby="other">
+      <h2 id="other">Другие проекты</h2>
+      <div id="rows"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><h2>Обсудим задачу?</h2><p>На встрече могу показать, как работают мои проекты, и разобрать ваш процесс на конкретном примере.</p></div>
+    <a class="contact" href="https://miklitai.github.io/systemanalyst/#contact" target="_blank" rel="noopener">Мои контакты <i data-icon="arrow-up-right"></i></a>
+    <a href="#top" class="round" aria-label="Наверх" title="Наверх"><i data-icon="arrow-up"></i></a>
+  </footer>
+  <dialog id="detail" aria-labelledby="project-title">
+    <div class="topline">
+      <div class="steps">
+        <button class="round" id="prev" aria-label="Предыдущий проект" title="Предыдущий проект"><i data-icon="arrow-left"></i></button>
+        <span id="position"></span>
+        <button class="round" id="next" aria-label="Следующий проект" title="Следующий проект"><i data-icon="arrow-right"></i></button>
+      </div>
+      <button id="copy" class="plain"><i data-icon="link-2"></i> Ссылка на проект</button>
+      <button class="round" id="close" autofocus aria-label="Закрыть" title="Закрыть"><i data-icon="x"></i></button>
+    </div>
+    <div id="content"></div>
+    <div class="notice" role="status"></div>
+  </dialog>
+  <div class="notice" role="status"></div>
+</body>
+</html>
