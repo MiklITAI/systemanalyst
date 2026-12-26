@@ -5,16 +5,9 @@ const paths = {
   'arrow-left': '<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />',
   'x': '<path d="M18 6 6 18" /><path d="m6 6 12 12" />',
   'link-2': '<path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" />',
-  'check': '<path d="M20 6 9 17l-5-5" />',
-  'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />',
-  'table-2': '<path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" />',
-  'search': '<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />',
-  'circle-check': '<circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />',
-  'globe': '<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />',
-  'panel-left': '<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" />',
   'arrow-up': '<path d="m5 12 7-7 7 7" /><path d="M12 19V5" />',
-  'send': '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" />',
-  'audio-lines': '<path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" />',
+  'zoom-in': '<circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="11" x2="11" y1="8" y2="14" /><line x1="8" x2="14" y1="11" y2="11" />',
+  'zoom-out': '<circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /><line x1="8" x2="14" y1="11" y2="11" />',
 };
 const icon = name => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 const el = id => document.getElementById(id);
@@ -29,33 +22,12 @@ let visible = projects;
 let active;
 let noticeTimer;
 
-// Illustrations use invented examples; no project API requests or real customer data.
-const preview = {
-  badge: '<img alt="" src="./slide-05-lapel-wearable-sunset.png"><span class="caption">Концепт устройства</span>',
-  pulse: `<div class="panel">
-    <div class="strip"><b>${icon('audio-lines')} Pulse</b><span>Редакция</span><span>Источники</span><span>Каналы</span></div>
-    <div class="flow"><b>Очередь публикаций</b><span class="flag">3 материала</span></div>
-    <div class="item"><i>${icon('globe')}</i><span><b>Как ИИ помогает редактору</b><small>Технологии · 12:40</small></span><em>На проверке</em></div>
-    <div class="item"><i>${icon('file-text')}</i><span><b>Обновление API для разработчиков</b><small>Разработка · 11:25</small></span><em>Черновик</em></div>
-    <div class="item"><i>${icon('send')}</i><span><b>Новости индустрии за неделю</b><small>Дайджест · 09:30</small></span><em>В канале</em></div>
-    </div>`,
-  audioaudit: `<div class="panel"><div class="flow"><b>АудиоАУДИТ</b><span class="flag">Воронка звонков</span></div>
-    <p>Этапы разговора</p>${['Обращение','Обсуждение условий','Запись на встречу'].map((t,i)=>`<div class="bar"><span>${t}</span><b style="width:${[90,62,36][i]}%">${[40,26,9][i]}</b></div>`).join('')}</div>`,
-  sourcedesk: `<div class="panel">
-    <div class="strip"><b>${icon('panel-left')} SourceDesk</b><span>Рабочая область</span></div>
-    <div class="docs"><div><b>${icon('file-text')} Спецификация.pdf</b><h4>Позиции заказа</h4>Комплекты <mark>12 шт.</mark><hr><hr><hr><hr></div>
-    <div><b>${icon('table-2')} Поставка.xlsx</b><h4>Отгрузка</h4><table><tr><td>Комплекты</td><td>10</td></tr><tr><td>Кабели</td><td>12</td></tr></table></div></div></div>`,
-  agent: `<div class="panel"><div class="strip"><b>${icon('search')} Agent Number One</b><span>Исследование</span></div>
-    <p>Когда начал действовать тариф?</p>
-    <div class="item">${icon('circle-check')} Найдены две даты: анонс и запуск</div>
-    <div class="item">${icon('globe')} Новость о тарифе <small>05 мая</small></div>
-    <div class="item">${icon('file-text')} Условия подключения <small>12 мая</small></div></div>`,
-  career: `<div class="panel"><div class="strip"><b>Career CRM</b><span>Рабочая доска</span></div>
-    <div class="board">${['Сохранено','Отклики','Интервью'].map((s,i)=>`<div><b>${s}</b><span>${['AI Engineer','Аналитик','Разработчик'][i]}<small>${['Python · LLM','SQL · BI','React · API'][i]}</small></span><span>${['Интегратор','Архитектор','AI Product'][i]}</span></div>`).join('')}</div></div>`
-};
-
-function cover(project) {
-  return `<div class="art ${project.id}" aria-hidden="true">${preview[project.id]}</div>`;
+function cover(p, featured) {
+  const kind = featured ? 'art' : 'thumb';
+  const concept = p.id === 'badge' ? '<span class="caption">Концепт устройства</span>' : '';
+  return `<div class="${kind} ${p.id}" aria-hidden="true">
+    <img src="./screens/${p.screen}" loading="lazy" decoding="async" alt="">${concept}
+  </div>`;
 }
 
 function render() {
@@ -64,11 +36,11 @@ function render() {
   el('grid').replaceChildren();
   el('rows').replaceChildren();
   for (const p of visible) {
-    const featured = Object.hasOwn(preview, p.id);
+    const featured = Boolean(p.demo);
     const link = document.createElement('a');
     link.href = '#' + p.id;
     link.className = featured ? 'feature' : 'line';
-    link.innerHTML = `${featured ? cover(p) : ''}
+    link.innerHTML = `${cover(p, featured)}
       <div class="name"><h3>${p.name}</h3>${icon('arrow-up-right')}</div>
       <p>${p.intro}</p><small>${p.type}</small>`;
     el(featured ? 'grid' : 'rows').append(link);
@@ -96,11 +68,19 @@ function show(project) {
     <small>${project.type}</small>
     <h2 id="project-title">${project.name}</h2>
     <p class="stack">${project.stack}</p>
+    <figure>
+      <button id="expand" type="button" aria-label="Увеличить снимок" title="Увеличить снимок">
+        <img src="./screens/${project.screen}" alt="${project.caption}">
+        <span>${icon('zoom-in')}</span>
+      </button>
+      <figcaption>${project.caption}</figcaption>
+    </figure>
     <h3>Задача</h3><p>${project.task}</p>
     <h3>Что я сделал</h3><p>${project.work}</p>
     <h3>Результат</h3><p>${project.result}</p>
     ${project.demo ? '<div class="example"><h3>Пример на условных данных</h3><div class="options"></div><p aria-live="polite"></p></div>' : ''}
     <a class="resume" href="https://miklitai.github.io/systemanalyst/#contact" target="_blank" rel="noopener">Обсудить проект ${icon('arrow-up-right')}</a>`;
+  el('expand').onclick = () => openScreen(project);
   if (project.demo) {
     const options = dialog.querySelector('.options');
     for (const [step, text] of project.demo) {
@@ -119,7 +99,38 @@ function show(project) {
   dialog.querySelector('.notice').textContent = '';
 }
 
+const viewer = el('viewer');
+const frame = el('frame');
+const full = el('full');
+
+function setZoom(enlarged) {
+  const toggle = el('zoom');
+  toggle.title = enlarged ? 'Показать целиком' : 'Увеличить';
+  toggle.setAttribute('aria-label', toggle.title);
+  toggle.innerHTML = icon(enlarged ? 'zoom-out' : 'zoom-in');
+  frame.classList.toggle('enlarged', enlarged);
+  frame.scrollTo(0, 0);
+}
+
+function openScreen(project) {
+  el('screen-title').textContent = project.name;
+  el('screen-caption').textContent = project.caption;
+  full.src = './screens/' + project.screen;
+  full.alt = project.name;
+  setZoom(false);
+  viewer.showModal();
+}
+
+function toggleZoom() {
+  setZoom(!frame.classList.contains('enlarged'));
+}
+el('zoom').onclick = toggleZoom;
+full.onclick = toggleZoom;
+el('dismiss').onclick = () => viewer.close();
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+
 function route() {
+  if (viewer.open) viewer.close();
   const project = projects.find(p => p.id === location.hash.slice(1));
   if (project) show(project);
   else if (dialog.open) dialog.close();
