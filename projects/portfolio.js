@@ -86,7 +86,7 @@ function show(project) {
       ${project.cover ? figure('./' + project.cover, project.coverCaption) : ''}
       ${figure(screenPath(project), project.caption, project.source)}
     </div>
-    <h3>Мой вклад</h3><p>${project.work}</p>
+    <h3>Что сделал</h3><p>${project.work}</p>
     <h3>${project.heading}</h3><p>${project.result}</p>
     ${project.demo ? '<div class="example"><h3>Пример на условных данных</h3><div class="options"></div><p aria-live="polite"></p></div>' : ''}
     <a class="resume" href="https://miklitai.github.io/systemanalyst/#contact" target="_blank" rel="noopener">Обсудить проект ${icon('arrow-up-right')}</a>`;
