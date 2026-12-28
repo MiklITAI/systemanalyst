@@ -55,7 +55,8 @@ nav{gap:28px}
 .audioaudit{background:#c6d6f0}
 .sourcedesk{background:#e1e1d9}
 .agent{background:#f2d4c1}
-.career{background:#d5cfee}
+.bmw{background:#0a151c}
+.bmw img{max-width:100%;max-height:100%}
 .thumb{width:100%;aspect-ratio:1.6;background:#edf0ee;border-radius:5px;overflow:hidden}
 .thumb img{display:block;width:100%;height:100%;object-fit:contain}
 #more{margin-top:76px}

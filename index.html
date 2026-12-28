@@ -53,7 +53,7 @@
             "hasOccupation": {
               "@type": "Occupation",
               "name": "AI/Product Engineer",
-              "skills": "AI-assisted engineering, Python, LLM pipelines, React, TypeScript, SQLite, Telegram Bot API, HH.ru API, systems analysis, dashboard UX"
+              "skills": "AI-assisted engineering, Python, LLM pipelines, React, TypeScript, SQLite, Telegram Bot API, FAISS, systems analysis, dashboard UX"
             }
           },
           {
@@ -322,14 +322,14 @@
           <article class="case-row reveal">
             <div class="case-index">04</div>
             <div class="case-main">
-              <p class="case-kicker">Career operating system / CRM</p>
-              <h3>HH Career CRM</h3>
-              <p><span data-lang="ru">Локальная CRM для поиска работы: HH API, multi-profile search, Telegram alerts, salary gate, SQLite registry, статусы, заметки, reminders и watcher.</span><span data-lang="en">Local career CRM: HH API, multi-profile search, Telegram alerts, salary gate, SQLite registry, statuses, notes, reminders and watcher.</span></p>
+              <p class="case-kicker">AI knowledge assistant / RAG</p>
+              <h3><a href="./projects/#bmw">BM Venom</a></h3>
+              <p><span data-lang="ru">ИИ-помощник для автосервиса BMW. Мастер описывает задачу в Telegram своими словами и получает выдержки из технической документации ISTA.</span><span data-lang="en">An AI assistant for BMW workshops. Technicians ask a question in Telegram in their own words and get relevant excerpts from ISTA service documentation.</span></p>
             </div>
             <div class="case-proof">
-              <strong><span data-lang="ru">Мой вклад</span><span data-lang="en">Contribution</span></strong>
-              <p><span data-lang="ru">Архитектура локальной CRM, data pipeline, deduplication, profile labels, dashboard, quality bench, backups, closed-vacancy sync.</span><span data-lang="en">Local CRM architecture, data pipeline, deduplication, profile labels, dashboard, quality bench, backups and closed-vacancy sync.</span></p>
-              <div class="tags"><span>HH API</span><span>Automation</span><span>SQLite</span></div>
+              <strong><span data-lang="ru">Что сделал</span><span data-lang="en">What I built</span></strong>
+              <p><span data-lang="ru">Разработал прототип бота. Очистил базу, убрал дубли и построил поисковый индекс из 1 294 083 фрагментов 261 427 документов. Сохранил связь каждого фрагмента с источником.</span><span data-lang="en">Built a bot prototype, cleaned and deduplicated the data, and indexed 1,294,083 passages from 261,427 documents. Each passage retains a reference to its source.</span></p>
+              <div class="tags"><span>Python</span><span>FAISS</span><span>Telegram</span></div>
             </div>
           </article>
 
@@ -398,7 +398,7 @@
             <ul>
               <li>Python, aiohttp, local HTTP servers, CLI tools</li>
               <li>SQLite, JSON/YAML configs, backups, event logs</li>
-              <li>Workers, watchers, Telegram API, HH.ru API, RSS/API</li>
+              <li>Workers, watchers, Telegram API, FAISS, RSS/API</li>
             </ul>
           </article>
           <article class="capability reveal">

@@ -22,7 +22,7 @@ let visible = projects;
 let active;
 let noticeTimer;
 
-const screenPath = p => `./screens/${p.screen}?v=3`;
+const screenPath = p => `./screens/${p.screen}?v=5`;
 
 function cover(p, featured) {
   const kind = featured ? 'art' : 'thumb';
